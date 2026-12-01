@@ -20,4 +20,10 @@ Thumbs.db
 
 # Build output
 dist/
+dist-firefox/
+dist-safari/
+safari-xcode/
 build/
+
+# Vibe-coding logs
+_vibing/

@@ -14,6 +14,9 @@ cp "$root/manifest.json" \
   "$root/background.js" \
   "$root/content.js" \
   "$root/constants.js" \
+  "$root/speed-logic.js" \
+  "$root/page-contract.js" \
+  "$root/duplicate-instance.js" \
   "$root/youtube-embed.js" \
   "$root/popup.html" \
   "$root/popup.js" \

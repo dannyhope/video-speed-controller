@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safari smoke test — Video Speed Controller</title>
+  <link rel="stylesheet" href="operator.css">
+</head>
+<body class="helper-page">
+  <header class="app-header">
+    <div class="inner">
+      <h1>Safari smoke test — Video Speed Controller</h1>
+    </div>
+  </header>
+  <main>
+    <section class="panel status-card" data-status="Ready to enable">
+      <p class="label">Ready to enable</p>
+      <p>macOS Safari host app is already built. Remaining steps need your Mac password, then a short video smoke test.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Set a current goal</h2>
+      <p>This project has no <code>_docs/now.md</code> yet. Pick one for this month (or say Other in chat / run <code>/goal</code>):</p>
+      <ul>
+        <li><strong>Ship Safari dogfood build</strong> — We’ll know when: you can change speed on a real video in Safari on this Mac. Parent: product viability / multi-browser.</li>
+        <li><strong>Chrome Web Store live (even Unlisted)</strong> — We’ll know when: a listing URL exists and one person you know can install it. Parent: first public distribution.</li>
+        <li><strong>First stranger install of any browser build</strong> — We’ll know when: someone outside your machine has used it once. Parent: evidence of need.</li>
+      </ul>
+      <div class="step substep" data-step="set-goal">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Choose a current goal in chat</h3>
+        </div>
+        <p class="where">Where: this chat · then <code>/goal set …</code></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Enable in Safari</h2>
+
+      <div class="step substep" data-step="open-host-app">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Open the built host app</h3>
+        </div>
+        <p class="where">Where: <a href="file:///Users/dannyhope/video-speed-controller/safari-xcode/DerivedData/Build/Products/Debug/Video%20Speed%20Controller.app">Video Speed Controller.app</a></p>
+        <p>Or in Terminal: <code>open "/Users/dannyhope/video-speed-controller/safari-xcode/DerivedData/Build/Products/Debug/Video Speed Controller.app"</code></p>
+      </div>
+
+      <div class="step substep" data-step="allow-unsigned">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Allow unsigned extensions (needs your password)</h3>
+        </div>
+        <p class="where">Where: Safari → Settings → Developer → <strong>Allow unsigned extensions</strong></p>
+        <p>Enter your Mac password when Safari asks. This is the step the agent cannot finish.</p>
+      </div>
+
+      <div class="step substep" data-step="turn-on-extension">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Turn on Video Speed Controller</h3>
+        </div>
+        <p class="where">Where: Safari → Settings → <a href="x-apple.systempreferences:com.apple.Safari-Settings.extension">Extensions</a></p>
+        <p>If it is missing from Installed, use Developer → <strong>Add Temporary Extension…</strong> and choose the <code>dist-safari</code> folder in this repo.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Smoke test</h2>
+
+      <div class="step substep" data-step="smoke-video">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Change speed on a real video</h3>
+        </div>
+        <p class="where">Where: any page with HTML5 video (e.g. <a href="https://www.w3.org/2010/05/video/mediaevents.html">W3C media events demo</a>)</p>
+        <p>Press <strong>d</strong> / <strong>a</strong> / <strong>s</strong>. Confirm the overlay appears and playback rate changes.</p>
+      </div>
+
+      <div class="step substep" data-step="smoke-settings">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Open settings and confirm they stick</h3>
+        </div>
+        <p class="where">Where: toolbar popup, or <strong>Speed preferences</strong> on the video</p>
+        <p>Change a shortcut or toggle, reload the tab, confirm it persists.</p>
+      </div>
+
+      <div class="step substep" data-step="hand-grok">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Optional: hand the rest to Grok Bot after the password step</h3>
+        </div>
+        <p class="where">Where: Grok Bot chat</p>
+        <div class="copy-wrap" data-mailto-subject="Safari smoke test handoff">
+          <pre>Take over this work /Users/dannyhope/.cursor/projects/Users-dannyhope-video-speed-controller/agent-transcripts/8eb27c9b-3243-458e-87e6-89f6523a63bf/8eb27c9b-3243-458e-87e6-89f6523a63bf.jsonl
+
+You are finishing the Safari smoke test for Video Speed Controller.
+
+Context: dist-safari and the macOS Xcode host app already build. Danny has (or will have) allowed unsigned extensions with his Mac password.
+Do: enable Video Speed Controller in Safari Extensions if needed; open a video page; verify d/a/s and settings persistence; report pass/fail with screenshots.
+Do not: change Chrome packaging; submit to the App Store; ask for passwords.
+Done when: shortcuts and settings work in Safari, or blockers are listed clearly.
+Verify: visual overlay + playbackRate change; settings survive reload.
+Return: pass/fail notes and any remaining human-only App Store steps.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var STORAGE_KEY = 'vsc-safari-smoke-done-v1';
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) {}
+      document.querySelectorAll('.step[data-step]').forEach(function (step) {
+        var id = step.getAttribute('data-step');
+        var box = step.querySelector('input[data-done]');
+        var head = step.querySelector('.step-head');
+        if (!box) return;
+        box.checked = !!saved[id];
+        step.classList.toggle('is-done', box.checked);
+        box.addEventListener('change', function () {
+          saved[id] = box.checked;
+          step.classList.toggle('is-done', box.checked);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+        });
+        if (head) {
+          head.addEventListener('click', function (e) {
+            if (e.target.closest('input')) return;
+            e.preventDefault();
+            box.checked = !box.checked;
+            box.dispatchEvent(new Event('change'));
+          });
+        }
+      });
+      document.querySelectorAll('.copy-wrap').forEach(function (wrap) {
+        var pre = wrap.querySelector('pre');
+        if (!pre || wrap.querySelector('.copy-icons')) return;
+        var icons = document.createElement('div');
+        icons.className = 'copy-icons';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.setAttribute('aria-label', 'Copy');
+        btn.textContent = '⎘';
+        btn.addEventListener('click', function () {
+          navigator.clipboard.writeText(pre.textContent).catch(function () {});
+        });
+        icons.appendChild(btn);
+        wrap.appendChild(icons);
+      });
+    })();
+  </script>
+</body>
+</html>
