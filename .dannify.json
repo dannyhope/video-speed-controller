@@ -17,13 +17,13 @@
     "notes": "Extension privacy model: no analytics/backend; intentional absence"
   },
   "outOfDropbox": {
-    "checked": "2026-12-01T12:52:00+00:00",
+    "checked": "2026-12-01T16:35:00+00:00",
     "underDropbox": [],
     "homePaths": {
       "/Users/dannyhope/Dropbox/Video speed controller (browser plugin)/Repos/video-speed-controller": "/Users/dannyhope/video-speed-controller"
     },
-    "agentsMd": "/Users/dannyhope/Archives/out-of-dropbox/video-speed-controller-2026-12-01.zip (Repos/AGENTS.md inside archive)",
+    "agentsMd": "/Users/dannyhope/Dropbox/Video speed controller (browser plugin)/Repos/AGENTS.md",
     "archivedZip": "/Users/dannyhope/Archives/out-of-dropbox/video-speed-controller-2026-12-01.zip",
-    "notes": "Moved 2026-12-01; Dropbox project shell (Finder alias + AGENTS.md) archived and removed 2026-12-01 so the repo only lives under ~/video-speed-controller"
+    "notes": "Moved 2026-12-01; Dropbox stub (Finder alias + AGENTS.md) restored 2026-12-01 so humans/agents landing on the old path are redirected. Canonical work only under ~/video-speed-controller"
   }
 }
