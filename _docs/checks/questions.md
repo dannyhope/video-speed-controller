@@ -47,8 +47,8 @@
 
 ### check-question-product-subdomain
 
-- **Question:** Is `video-speed-controller.dannyhope.co.uk` live?
-- **Owner:** Danny
-- **Context:** `_redirects` entry added on dannyhope.co.uk; Netlify still needs the domain alias attached. Resolution (2026-12-01): Domain alias `video-speed-controller.dannyhope.co.uk` attached to the dannyhope.co.uk Netlify site, with a managed NETLIFY DNS record in the dannyhope.co.uk zone. The hop redirects exist only as uncommitted local changes in the dannyhope.co.uk repo, so the subdomain does not yet redirect to `/video-speed-controller/` until that site is committed, pushed, and deployed.
-- **Next action:** Commit, push, and deploy the two subdomain lines in dannyhope.co.uk `_redirects` (uncommitted on gh-pages), then confirm HTTPS and the 301 hop with curl.
+- **Question:** Are `speed.dannyhope.co.uk`, `vsc.dannyhope.co.uk`, and `video-speed-controller.dannyhope.co.uk` live?
+- **Owner:** system
+- **Context:** 2026-12-01 — domain aliases and NETLIFY DNS records attached on the dannyhope.co.uk Netlify site; `_redirects` host rules point all three to `https://dannyhope.co.uk/video-speed-controller/` (public product page). Canonical public page remains the path URL.
+- **Next action:** None unless a short alias needs retiring.
 - **Status:** closed
