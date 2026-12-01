@@ -1,0 +1,8 @@
+{
+  "healthcheck": {
+    "url": "http://video-speed-controller.local:5237/"
+  },
+  "ports": [
+    5237
+  ]
+}
