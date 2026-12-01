@@ -245,10 +245,18 @@ class VideoSpeedController {
         this.lastSpeedIndex = this.currentSpeedIndex; // Track last speed for toggle
         this.longPressTimer = null;
         this.settings = null;
+        this.uiRoot = null;
+        this.shadowRoot = null;
+        this.ensureUiRoot();
         this.overlay = this.createOverlay();
         this.controls = this.createControls();
         this.helpOverlay = this.createHelpOverlay();
         this.helpOverlayVisible = false;
+        this.duplicateBanner = null;
+        this.contractAlarm = null;
+        this.instanceId = `vsc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        this.peerInstances = new Map();
+        this.pausedForContract = false;
         this.currentVideo = null;
         this.controlsTimeout = null;
         this.hideAfterLeaveTimeout = null;
@@ -277,13 +285,31 @@ class VideoSpeedController {
         this.setupEventListeners();
         this.setupCleanupHandlers();
         this.setupVideoDetection();
+        this.setupDuplicateInstanceGuard();
+        this.setupPageContractMonitor();
+    }
+
+    ensureUiRoot() {
+        if (this.shadowRoot) return this.shadowRoot;
+        const host = document.createElement('div');
+        host.id = 'vsc-ui-root';
+        host.setAttribute('data-vsc-root', 'true');
+        host.style.cssText = 'all: initial; position: fixed; inset: 0; pointer-events: none; z-index: 2147483646;';
+        const shadow = host.attachShadow({ mode: 'open' });
+        const style = document.createElement('style');
+        style.textContent = typeof VSC_SHADOW_STYLES === 'string' ? VSC_SHADOW_STYLES : '';
+        shadow.appendChild(style);
+        (document.documentElement || document.body).appendChild(host);
+        this.uiRoot = host;
+        this.shadowRoot = shadow;
+        return shadow;
     }
 
     createOverlay() {
         const overlay = document.createElement('div');
         overlay.className = 'video-speed-overlay';
         overlay.style.display = 'none';
-        document.body.appendChild(overlay);
+        this.ensureUiRoot().appendChild(overlay);
         return overlay;
     }
 
@@ -296,7 +322,7 @@ class VideoSpeedController {
                 Speed preferences
             </button>
         `;
-        document.body.appendChild(controls);
+        this.ensureUiRoot().appendChild(controls);
 
         // Keep controls visible when hovering over them
         controls.addEventListener('mouseenter', () => {
@@ -322,8 +348,160 @@ class VideoSpeedController {
             <dl></dl>
             <p class="help-note">Press Escape or click outside to close. Press ? to show this again.</p>
         `;
-        document.body.appendChild(help);
+        this.ensureUiRoot().appendChild(help);
         return help;
+    }
+
+    setupDuplicateInstanceGuard() {
+        try {
+            if (typeof BroadcastChannel === 'undefined') return;
+            if (typeof vscGetInstallId !== 'function' || typeof vscIsForeignInstall !== 'function') return;
+            this.installId = vscGetInstallId();
+            if (!this.installId) return;
+            const channelName = (typeof VSC_DUPLICATE_CHANNEL === 'string' && VSC_DUPLICATE_CHANNEL)
+                ? VSC_DUPLICATE_CHANNEL
+                : 'vsc-duplicate-instance';
+            this.instanceChannel = new BroadcastChannel(channelName);
+            const announce = (type = 'hello') => {
+                this.instanceChannel.postMessage({
+                    type,
+                    id: this.instanceId,
+                    installId: this.installId,
+                    href: location.href,
+                    at: Date.now()
+                });
+            };
+            this.instanceChannel.onmessage = (event) => {
+                const data = event.data || {};
+                if (!data.id || data.id === this.instanceId) return;
+                if (data.type === 'bye') {
+                    this.peerInstances.delete(data.id);
+                    this.renderDuplicateBanner();
+                    return;
+                }
+                // Same install in another tab shares installId — ignore those.
+                if (!vscIsForeignInstall(this.installId, data)) return;
+                this.peerInstances.set(data.id, data);
+                this.renderDuplicateBanner();
+                if (data.type === 'hello') {
+                    announce('here');
+                }
+            };
+            announce('hello');
+            this.instanceHeartbeat = setInterval(() => announce('hello'), 4000);
+            this.timeouts.push(this.instanceHeartbeat);
+            window.addEventListener('pagehide', () => {
+                try {
+                    this.instanceChannel.postMessage({
+                        type: 'bye',
+                        id: this.instanceId,
+                        installId: this.installId
+                    });
+                    this.instanceChannel.close();
+                } catch (_) { /* ignore */ }
+            });
+        } catch (error) {
+            console.warn('[VSC] Duplicate instance guard failed:', error);
+        }
+    }
+
+    renderDuplicateBanner() {
+        const root = this.ensureUiRoot();
+        if (this.peerInstances.size === 0) {
+            if (this.duplicateBanner) {
+                this.duplicateBanner.remove();
+                this.duplicateBanner = null;
+            }
+            return;
+        }
+        if (!this.duplicateBanner) {
+            this.duplicateBanner = document.createElement('div');
+            this.duplicateBanner.className = 'vsc-duplicate-banner';
+            this.duplicateBanner.setAttribute('role', 'status');
+            root.appendChild(this.duplicateBanner);
+        }
+        const peers = [...this.peerInstances.values()];
+        const peer = peers[0];
+        this.duplicateBanner.replaceChildren();
+        const text = document.createElement('div');
+        const bannerText = (typeof vscDuplicateInstallBannerText === 'function')
+            ? vscDuplicateInstallBannerText(peers.length)
+            : `Another install of Video Speed Controller is running (${peers.length} other).`;
+        text.textContent = bannerText;
+        this.duplicateBanner.appendChild(text);
+        const dismiss = document.createElement('button');
+        dismiss.type = 'button';
+        dismiss.textContent = 'Dismiss for now';
+        dismiss.addEventListener('click', () => {
+            this.duplicateBanner?.remove();
+            this.duplicateBanner = null;
+        });
+        this.duplicateBanner.appendChild(dismiss);
+        if (peer?.href) {
+            const detail = document.createElement('div');
+            detail.style.marginTop = '6px';
+            detail.style.opacity = '0.85';
+            detail.style.fontSize = '12px';
+            detail.textContent = `Other install last seen: ${peer.href}`;
+            this.duplicateBanner.appendChild(detail);
+        }
+    }
+
+    setupPageContractMonitor() {
+        try {
+            if (typeof vscEvaluatePageContract !== 'function') return;
+            const run = () => this.checkPageContract();
+            this.contractTimer = setTimeout(run, (typeof VSC_PAGE_CONTRACT !== 'undefined' && VSC_PAGE_CONTRACT.graceMs) || 8000);
+            this.timeouts.push(this.contractTimer);
+            this.contractInterval = setInterval(run, 15000);
+            this.timeouts.push(this.contractInterval);
+        } catch (error) {
+            console.warn('[VSC] Page contract monitor failed:', error);
+        }
+    }
+
+    checkPageContract() {
+        if (typeof vscEvaluatePageContract !== 'function') return;
+        const result = vscEvaluatePageContract(document, location);
+        if (result.ok) {
+            this.pausedForContract = false;
+            if (this.contractAlarm) {
+                this.contractAlarm.remove();
+                this.contractAlarm = null;
+            }
+            return;
+        }
+        // Only shout on YouTube watch when the player contract breaks
+        if (!result.context?.isYouTubeWatch) return;
+        this.pausedForContract = true;
+        this.showContractAlarm(result.failures);
+        console.error('[VSC] Page contract failed', result.failures);
+        // Fail safe: hide our own overlays rather than guessing the player
+        if (this.controls) this.controls.style.display = 'none';
+        document.querySelectorAll('.vsc-preferences-link').forEach((node) => node.remove());
+    }
+
+    showContractAlarm(failures) {
+        const root = this.ensureUiRoot();
+        if (!this.contractAlarm) {
+            this.contractAlarm = document.createElement('div');
+            this.contractAlarm.className = 'vsc-contract-alarm';
+            this.contractAlarm.setAttribute('role', 'alert');
+            root.appendChild(this.contractAlarm);
+        }
+        const missing = failures.map((f) => f.label).join('; ');
+        this.contractAlarm.replaceChildren();
+        const msg = document.createElement('div');
+        msg.textContent = `Video Speed Controller can't find ${missing}. YouTube may have changed its page, so the extension is paused on this tab.`;
+        this.contractAlarm.appendChild(msg);
+        const dismiss = document.createElement('button');
+        dismiss.type = 'button';
+        dismiss.textContent = 'Dismiss';
+        dismiss.addEventListener('click', () => {
+            this.contractAlarm?.remove();
+            this.contractAlarm = null;
+        });
+        this.contractAlarm.appendChild(dismiss);
     }
 
     formatShortcutList(shortcutString) {
@@ -1313,6 +1491,7 @@ class VideoSpeedController {
                         return;
                     }
                     if (!this.settings?.shortcuts) return;
+                    if (this.pausedForContract) return;
 
                     const video = getCurrentVideo();
                     const key = e.key.toLowerCase();
