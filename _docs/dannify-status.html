@@ -10,60 +10,144 @@
     .panel h2 { margin-top: 0; }
     .panel ul { margin: 0 0 0.85rem; padding-left: 1.2rem; }
     .panel li { margin: 0 0 0.35rem; }
+    table.checks { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+    table.checks th, table.checks td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+    table.checks th { border-bottom-color: color-mix(in srgb, currentColor 40%, transparent); }
+    table.checks tr:last-child td { border-bottom: none; }
   </style>
 </head>
 <body>
   <div class="page">
     <h1>Dannify status — Video Speed Controller</h1>
-    <p class="meta">Living audit. Regenerated whenever <code>/dannify</code> runs. Last updated: 2026-09-07.</p>
-    <p class="hint">What still needs doing, then what’s already up to spec. Product truth is <code>_docs/spec.md</code> and <code>_docs/design.md</code>. Current KPI is <code>_docs/now.md</code>.</p>
+    <p class="meta">Living audit. Regenerated whenever <code>/dannify</code> runs. Last updated: 2026-12-01.</p>
+    <p class="hint">Should apply pass completed. Repo now at <code>~/video-speed-controller</code> (Finder alias left under Dropbox <code>Repos/</code>). Product truth: <code>_docs/spec.md</code> / <code>_docs/design.md</code>.</p>
+
+    <section class="panel">
+      <h2>Recurring checks</h2>
+      <table class="checks">
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Last done</th>
+            <th>Ago</th>
+            <th>State</th>
+            <th>Next due</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dannify standards</td>
+            <td>Tue 1 Dec 2026</td>
+            <td>0 days</td>
+            <td>fresh</td>
+            <td>Mon 15 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>product-check</td>
+            <td>Tue 1 Dec 2026</td>
+            <td>0 days</td>
+            <td>fresh — human validation required</td>
+            <td>Mon 15 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>usability-test</td>
+            <td>Tue 1 Dec 2026</td>
+            <td>0 days</td>
+            <td>fresh — human validation required</td>
+            <td>Mon 15 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>evidence</td>
+            <td>Tue 1 Dec 2026</td>
+            <td>0 days</td>
+            <td>fresh — human validation required</td>
+            <td>Mon 15 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>design-system</td>
+            <td>Tue 1 Dec 2026</td>
+            <td>0 days</td>
+            <td>fresh</td>
+            <td>Mon 15 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>accessibility</td>
+            <td>Tue 1 Dec 2026</td>
+            <td>0 days</td>
+            <td>fresh — human validation required</td>
+            <td>Mon 15 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>security</td>
+            <td>Tue 1 Dec 2026</td>
+            <td>0 days</td>
+            <td>fresh — human validation required</td>
+            <td>Mon 15 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>performance</td>
+            <td>Tue 1 Dec 2026</td>
+            <td>0 days</td>
+            <td>fresh</td>
+            <td>Mon 15 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>deployment</td>
+            <td>Tue 1 Dec 2026</td>
+            <td>0 days</td>
+            <td>fresh — human validation required</td>
+            <td>Mon 15 Dec 2026</td>
+          </tr>
+          <tr>
+            <td>self-links</td>
+            <td>Tue 1 Dec 2026</td>
+            <td>0 days</td>
+            <td>fresh</td>
+            <td>Mon 15 Dec 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
     <section class="panel">
       <h2>Improvements</h2>
       <h3>Must</h3>
       <ul>
-        <li>Add popup/options <strong>live preview</strong>: a <code>dev</code> script that opens the settings UI in a normal browser tab with a dev-only <code>chrome.*</code> shim and reload-on-save; keep extension reloads for service-worker, content-script, and manifest changes</li>
+        <li>None open. Firefox and Safari install/load steps are in <code>README.md</code> and <code>CLAUDE.md</code>.</li>
       </ul>
       <h3>Should</h3>
       <ul>
-        <li>Choose and record the current KPI in <code>_docs/now.md</code> (the audit cannot invent Danny’s goal)</li>
-        <li>Create <code>_vibing/</code> and add <code>_vibing/</code> to <code>.gitignore</code> (<code>.DS_Store</code> already ignored)</li>
-        <li>State an accessibility level in <code>_docs/spec.md</code> (honest “none / no thought given” is fine)</li>
-        <li>Add this repo to <code>Bombay/projects.json</code></li>
-        <li>Add usability-test scaffold (<code>_docs/usability-tasks.json</code> + <code>usability-test.html</code>)</li>
-        <li>Fix popup attribution colour in <code>popup.css</code>: use Cool Grey 60 (<code>#616E73</code>), not Cool Grey 50 (<code>#7B858A</code>)</li>
-        <li>Restyle <code>publish/index.html</code> with its sibling <code>operator.css</code>; remove the invented <code>:root</code> palette</li>
-        <li>Align popup colours with the extension tokens in brand.md (replace invented blue/red values such as <code>#0066cc</code> and <code>#D32F2F</code>)</li>
+        <li>Deploy the <code>video-speed-controller.dannyhope.co.uk</code> hop on dannyhope.co.uk (alias and DNS are in place; redirect lines are still uncommitted in that repo)</li>
+        <li>Wire feedback Netlify token per <code>SETUP.md</code> so the shared hop files issues into this repo</li>
+        <li>Project rename (Igor): deferred until you pick a name</li>
       </ul>
       <h3>Nice</h3>
       <ul>
-        <li>Optional <code>.in/README.md</code> describing inbox usage</li>
-        <li>Add per-control native tooltips where controls have extra meaning, and document the existing <code>?</code> shortcut help overlay as the extension’s shortcut list</li>
+        <li>Optional <code>.in/README.md</code></li>
+        <li>Per-control native <code>title</code> tooltips where useful</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Deferred</h2>
+      <ul>
+                <li><code>igor-rename</code> — evocative rename candidates on request (2026-12-01)</li>
       </ul>
     </section>
 
     <section class="panel">
       <h2>Already right</h2>
       <ul>
-        <li>Chrome extension detected — Manifest V3 (<code>manifest_version: 3</code>, <code>service_worker</code>, <code>action</code>)</li>
-        <li><code>_docs/spec.md</code> covers purpose, popup/content surfaces, behaviour, non-goals</li>
-        <li><code>_docs/design.md</code> covers overlay, on-page controls, popup, and toolbar icons</li>
-        <li>README has a clear purpose section before install/usage</li>
-        <li>Load-unpacked steps in README (via <code>dist/</code> / <code>pack:unpacked</code>)</li>
-        <li><code>publish/index.html</code> pack exists</li>
-        <li>Attribution “A Danny Hope product” → <code>https://dannyhope.co.uk</code> in popup footer</li>
-        <li>Feedback link → <code>https://dannyhope.co.uk/feedback</code> in README, popup, and privacy policy</li>
-        <li>Toolbar icons are mid-grey glyph on transparent RGBA (no square tile)</li>
-        <li><code>.in/</code> inbox exists</li>
-        <li><code>video-speed-controller.code-workspace</code> exists</li>
-        <li>CLAUDE.md present for development guidance</li>
-        <li>British English in user-facing copy (e.g. “customisable”)</li>
-        <li>No theme picker / appearance toggle in product UI</li>
-        <li>Public store/privacy URLs use dannyhope.co.uk hops (not raw Chrome Web Store in product docs)</li>
-        <li>Stack kept as vanilla MV3 (no Plasmo migration listed)</li>
-        <li><code>_docs/operator.css</code> uses the canonical operator stylesheet</li>
-        <li>Committed <code>.local-domain</code> (<code>video-speed-controller.local</code>) and <code>scripts/ensure-local-domain.sh</code> are wired into <code>npm run dev</code>; <code>/etc/hosts</code> maps the hostname to loopback</li>
-        <li>Committed <code>.dev-port</code> (<code>5237</code>) and loopback static development command are present</li>
+        <li><code>_docs/now.md</code>: multi-browser smoke-test KPI (Chrome, Firefox, Safari; parent: Work/career + Personal brand)</li>
+        <li>Out of Dropbox: <code>~/video-speed-controller</code> + Finder alias at old Repos path</li>
+        <li><code>_vibing/</code> + gitignore; accessibility level stated in spec</li>
+        <li>Bombay <code>projects.json</code> entry; Sheepdog <code>launch.sh</code>/<code>launch.json</code>; <code>resolve-dev-port.sh</code> in <code>npm run dev</code></li>
+        <li><code>publish/index.html</code> uses <code>operator.css</code>; popup on extension brand tokens</li>
+        <li>Injected UI in shadow root; duplicate-instance banner; YouTube DOM contract + alarm</li>
+        <li>BDD scenarios in spec; unit tests for speed logic + page contract (20 passing); e2e quarantined from <code>npm test</code></li>
+        <li>Self-links checked; blog GitHub links hopped; Send feedback label + <code>SETUP.md</code></li>
+        <li>Product path live at dannyhope.co.uk/video-speed-controller/; Side-projects row updated; Netlify alias and DNS for video-speed-controller.dannyhope.co.uk attached (hop deploy still outstanding)</li>
+        <li>MV3 Chrome/Firefox/Safari packs; attribution; feedback hop; local domain; GitHub origin</li>
       </ul>
     </section>
   </div>

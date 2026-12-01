@@ -94,6 +94,27 @@ The `getCurrentVideo()` function finds videos by:
 5. Select the `dist` folder — not the repo root (`_docs` makes Chrome refuse the root)
 6. After code changes, re-run `npm run pack:unpacked` and reload the extension
 
+
+### Loading the Extension in Firefox
+
+Temporary add-ons are removed when Firefox quits. There is no signed `.xpi` build in this repo.
+
+1. Run `npm run pack:firefox` (copies runtime files into `dist-firefox/` using `manifest.firefox.json`)
+2. Open Firefox and go to `about:debugging#/runtime/this-firefox`
+3. Click "Load Temporary Add-on…"
+4. Select `dist-firefox/manifest.json` - not the repo root
+5. After code changes, re-run `npm run pack:firefox` and click Reload on the add-on
+
+### Loading the Extension in Safari (macOS)
+
+1. Run `npm run build:safari-macos` - packs `dist-safari/`, generates the Xcode project with `xcrun safari-web-extension-converter`, and builds the host app
+2. Open the built app: `safari-xcode/DerivedData/Build/Products/Debug/Video Speed Controller.app`
+3. In Safari → Settings → Developer, turn on **Allow unsigned extensions** (your Mac password)
+4. In Safari → Settings → Extensions, enable **Video Speed Controller**
+5. After code changes, re-run `npm run build:safari-macos`, reopen the app, and reload the extension if Safari asks
+
+The intermediate steps are `npm run pack:safari` (source in `dist-safari/`) and `npm run pack:safari-xcode` (converter output in `safari-xcode/`, gitignored). Tickable smoke-test helper: `_docs/safari-smoke-test/index.html`.
+
 ### Testing Changes
 
 After modifying files:
