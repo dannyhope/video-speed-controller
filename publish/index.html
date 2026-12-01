@@ -4,26 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publish Video Speed Controller to Chrome Web Store</title>
+  <link rel="stylesheet" href="operator.css" />
   <style>
-    :root {
-      --bg: #f4f5f7;
-      --card: #fff;
-      --text: #1a1a1a;
-      --muted: #5f6368;
-      --line: #e3e5e8;
-      --accent: #1a73e8;
-      --accent-hover: #1557b0;
-      --done: #0d7a3f;
-      --done-bg: #e6f4ea;
-      --todo: #b06000;
-      --todo-bg: #fef7e0;
-      --code: #f1f3f4;
-      --skip: #5f6368;
-      --skip-bg: #f1f3f4;
-      --alert: #c5221f;
-      --alert-bg: #fce8e6;
-    }
-    * { box-sizing: border-box; }
+      /* Page-only tokens not in operator.css */
+      :root {
+        --accent-hover: color-mix(in srgb, var(--accent) 85%, black);
+        --done-bg: color-mix(in srgb, var(--done) 12%, var(--card));
+        --todo: var(--color-ux-amber-minus-3, #b06000);
+        --todo-bg: var(--color-ux-amber-plus-3, #fef7e0);
+        --skip: var(--muted);
+        --skip-bg: var(--code);
+        --alert: var(--color-ux-red, #C9003A);
+        --alert-bg: color-mix(in srgb, var(--alert) 12%, var(--card));
+      }
+* { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;

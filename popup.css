@@ -1,11 +1,27 @@
-/* Video Speed Controller Popup Styles */
+/* Video Speed Controller Popup Styles — extension brand tokens */
+:root {
+    --extension-background: #F8F9FA;
+    --extension-surface: #E6E7E8;
+    --extension-foreground: #1A272C;
+    --extension-muted: #343F44;
+    --extension-accent: #C9003A;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --extension-background: #1A272C;
+        --extension-surface: #343F44;
+        --extension-foreground: #F8F9FA;
+        --extension-muted: #E6E7E8;
+        --extension-accent: #C9003A;
+    }
+}
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     margin: 0;
     padding: 0;
-    color: #343F44;
-    background: #F8F9FA;
+    color: var(--extension-foreground);
+    background: var(--extension-background);
     width: 380px;
     max-height: 600px;
     overflow-y: auto;
@@ -13,7 +29,7 @@ body {
 
 .popup-container {
     padding: 16px;
-    background: white;
+    background: var(--extension-background);
 }
 
 /* Header */
@@ -35,7 +51,7 @@ h1 {
 
 .status-indicator {
     font-size: 12px;
-    color: #00B400;
+    color: var(--extension-accent);
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -89,8 +105,8 @@ h2 {
 }
 
 .speed-pill.editing {
-    background: #E3F2FD;
-    border-color: #0066cc;
+    background: color-mix(in srgb, var(--extension-accent) 12%, var(--extension-background));
+    border-color: var(--extension-accent);
 }
 
 .speed-value {
@@ -101,13 +117,13 @@ h2 {
 }
 
 .speed-value:hover {
-    color: #0066cc;
+    color: var(--extension-accent);
 }
 
 .speed-pill input {
     width: 50px;
     padding: 2px 4px;
-    border: 1px solid #0066cc;
+    border: 1px solid var(--extension-accent);
     border-radius: 2px;
     font-size: 13px;
     font-family: inherit;
@@ -130,11 +146,11 @@ h2 {
 }
 
 .remove-speed:hover {
-    color: #D32F2F;
+    color: var(--extension-accent);
 }
 
 .remove-speed:focus {
-    outline: 2px solid #0066cc;
+    outline: 2px solid var(--extension-accent);
     outline-offset: 2px;
     border-radius: 2px;
 }
@@ -157,18 +173,18 @@ h2 {
 
 .speed-input:focus {
     outline: none;
-    border-color: #0066cc;
-    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.1);
+    border-color: var(--extension-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--extension-accent) 18%, transparent);
 }
 
 .speed-input.error {
-    border-color: #D32F2F;
-    background: #FFEBEE;
+    border-color: var(--extension-accent);
+    background: color-mix(in srgb, var(--extension-accent) 10%, var(--extension-background));
 }
 
 .add-btn {
     padding: 6px 12px;
-    background: #0066cc;
+    background: var(--extension-accent);
     color: white;
     border: none;
     border-radius: 4px;
@@ -180,15 +196,15 @@ h2 {
 }
 
 .add-btn:hover {
-    background: #0052a3;
+    background: color-mix(in srgb, var(--extension-accent) 85%, black);
 }
 
 .add-btn:active {
-    background: #003d7a;
+    background: color-mix(in srgb, var(--extension-accent) 70%, black);
 }
 
 .add-btn:focus {
-    outline: 2px solid #0066cc;
+    outline: 2px solid var(--extension-accent);
     outline-offset: 2px;
 }
 
@@ -218,13 +234,13 @@ h2 {
 
 .shortcut-input:focus {
     outline: none;
-    border-color: #0066cc;
-    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.1);
+    border-color: var(--extension-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--extension-accent) 18%, transparent);
 }
 
 .shortcut-input.error {
-    border-color: #D32F2F;
-    background: #FFEBEE;
+    border-color: var(--extension-accent);
+    background: color-mix(in srgb, var(--extension-accent) 10%, var(--extension-background));
 }
 
 /* Playback Options */
@@ -251,7 +267,7 @@ h2 {
 }
 
 .checkbox-row input[type="checkbox"]:focus {
-    outline: 2px solid #0066cc;
+    outline: 2px solid var(--extension-accent);
     outline-offset: 2px;
 }
 
