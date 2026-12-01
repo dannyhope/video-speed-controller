@@ -38,4 +38,4 @@ The on-screen buttons now show which keys to press. Helpful while you're learnin
 
 ---
 
-*Have feedback? Open an issue on [GitHub](https://dannyhope.co.uk/video-speed-controller/source).*
+*Have feedback? Send it at [dannyhope.co.uk/video-speed-controller/feedback](https://dannyhope.co.uk/video-speed-controller/feedback).*

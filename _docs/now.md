@@ -26,7 +26,6 @@ Manual smoke steps live in [`_docs/browser-support.md`](./browser-support.md).
 
 - Chrome Web Store / AMO public listing polish (comes after the three-browser smoke test)
 - Evocative product rename (Igor)
-- Full in-extension Netlify→GitHub feedback pipeline beyond the hop
 - Chrome Web Store unlisted share / tester outreach beyond the three-browser smoke test
 
 ## History

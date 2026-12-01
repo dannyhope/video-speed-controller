@@ -58,4 +58,4 @@ Thanks for using Video Speed Controller. If you've got ideas or issues, [open a 
 
 ---
 
-*Have feedback? Open an issue on [GitHub](https://dannyhope.co.uk/video-speed-controller/source).*
+*Have feedback? Send it at [dannyhope.co.uk/video-speed-controller/feedback](https://dannyhope.co.uk/video-speed-controller/feedback).*

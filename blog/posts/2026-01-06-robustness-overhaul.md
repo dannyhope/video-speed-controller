@@ -35,4 +35,4 @@ Honestly? Nothing visible. That's the point. The extension should just work, on 
 
 ---
 
-*Have feedback? Open an issue on [GitHub](https://dannyhope.co.uk/video-speed-controller/source).*
+*Have feedback? Send it at [dannyhope.co.uk/video-speed-controller/feedback](https://dannyhope.co.uk/video-speed-controller/feedback).*

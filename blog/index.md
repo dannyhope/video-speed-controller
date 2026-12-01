@@ -25,4 +25,4 @@ Product updates, tips, and behind-the-scenes insights.
 
 ---
 
-*Have feedback or ideas? [Open an issue on GitHub](https://dannyhope.co.uk/video-speed-controller/source)*
+*Have feedback or ideas? [Send it at dannyhope.co.uk/video-speed-controller/feedback](https://dannyhope.co.uk/video-speed-controller/feedback)*

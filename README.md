@@ -63,7 +63,8 @@ Open [`publish/index.html`](publish/index.html) in a browser — checklist, copy
 
 ## Feedback
 
-Send it at [dannyhope.co.uk/feedback](https://dannyhope.co.uk/feedback).
+Send it at [dannyhope.co.uk/video-speed-controller/feedback](https://dannyhope.co.uk/video-speed-controller/feedback). It lands as a GitHub issue in this repo (you will not see GitHub). Setup: [`SETUP.md`](SETUP.md).
+
 ## Start (Sheepdog)
 
 Start: `scripts/launch.sh` (or `npm run dev`).

@@ -49,7 +49,7 @@ Label: `Normal speed` at 1×, otherwise `N×`.
 - Injected overlay / help / duplicate / contract banners mount in a shadow root (`#vsc-ui-root`); YouTube’s native **Speed preferences** control stays in the light DOM player bar.
 - Speed pills: click to edit, × to remove (not on 1×).
 - Add speed uses the input’s min/max constraints without helper text. Shortcut and Skip Silence fields have labels only — no example or capability comments. No placeholder-only instructions.
-- Footer: muted “Feedback” (left) → https://dannyhope.co.uk/feedback, and “A Danny Hope product” (right) → dannyhope.co.uk. Cool Grey 60 (`#616E73`), hover to foreground (`#343F44`). 11px.
+- Footer: muted “Send feedback” (left) → https://dannyhope.co.uk/video-speed-controller/feedback, and “A Danny Hope product” (right) → dannyhope.co.uk. Cool Grey 60 (`#616E73`), hover to foreground (`#343F44`). 11px.
 - Status line for save / validation feedback.
 - Prefer British English in labels (“customisable”, “colour” if used).
 

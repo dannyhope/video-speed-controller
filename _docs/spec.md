@@ -68,7 +68,7 @@ Stored in `chrome.storage.sync`:
 | `showSpeedButtons` | Show the on-video Speed preferences link (default true) |
 | `showShortcutHints` | Tooltips include shortcut keys (default true) |
 
-The Add speed field uses the input’s min/max constraints without additional helper copy. The popup footer has **Feedback** (https://dannyhope.co.uk/feedback) and “A Danny Hope product”.
+The Add speed field uses the input’s min/max constraints without additional helper copy. The popup footer has **Send feedback** (https://dannyhope.co.uk/video-speed-controller/feedback) and “A Danny Hope product”. Feedback opens the public form; submissions become GitHub issues labelled `feedback` in this repo (see `SETUP.md`). People sending feedback never see GitHub.
 
 ### Skip silence
 
@@ -116,6 +116,17 @@ The Add speed field uses the input’s min/max constraints without additional he
 - **Given** only one install is enabled  
   **When** that install is open in more than one tab on the same site  
   **Then** no duplicate banner is shown.
+
+### Feedback
+- **Given** a visitor opens Send feedback from the popup or product page  
+  **When** they submit the form with a message  
+  **Then** a GitHub issue labelled `feedback` is created in `dannyhope/video-speed-controller` and they never see GitHub.
+- **Given** they tick Include diagnostic information  
+  **When** the issue is filed  
+  **Then** the issue also has the `has-diagnostics` label and a diagnostics section.
+- **Given** sending fails  
+  **When** the form reports an error  
+  **Then** their message text is kept and they can Try again (with an optional link to the shared feedback hop).
 
 ## Non-goals
 
