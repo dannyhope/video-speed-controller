@@ -27,3 +27,6 @@ build/
 
 # Vibe-coding logs
 _vibing/
+
+# Local Netlify folder
+.netlify

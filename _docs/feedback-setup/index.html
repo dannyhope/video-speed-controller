@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wire Video Speed Controller feedback → GitHub</title>
+  <link rel="stylesheet" href="operator.css">
+</head>
+<body class="helper-page">
+  <header class="app-header">
+    <div class="inner">
+      <h1>Wire feedback → GitHub issues</h1>
+    </div>
+  </header>
+  <main>
+    <section class="panel status-card" data-status="Mixed">
+      <p class="label">Mixed</p>
+      <p>Code and form are in the repo. Token, Netlify env vars, watch settings, and a live test need you.</p>
+    </section>
+
+    <section class="panel">
+      <h2>GitHub</h2>
+
+      <div class="step substep" data-step="create-token">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Create a fine-grained token (Issues read/write on this repo only)</h3>
+        </div>
+        <p class="where">Where: <a href="https://github.com/settings/personal-access-tokens/new">GitHub fine-grained tokens</a></p>
+        <p>Resource owner <strong>dannyhope</strong>, only <code>video-speed-controller</code>, permission <strong>Issues: Read and write</strong>.</p>
+      </div>
+
+      <div class="step substep" data-step="watch-issues">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Watch this repo for Issues email</h3>
+        </div>
+        <p class="where">Where: <a href="https://github.com/dannyhope/video-speed-controller">dannyhope/video-speed-controller</a> → Watch → Custom → <strong>Issues</strong></p>
+        <p>Do not add Netlify Forms email notifications as a second inbox.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Netlify</h2>
+
+      <div class="step substep" data-step="link-site">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Confirm the Netlify site for this repo is linked and building</h3>
+        </div>
+        <p class="where">Where: <a href="https://app.netlify.com/">Netlify dashboard</a> for the Video Speed Controller site</p>
+      </div>
+
+      <div class="step substep" data-step="env-vars">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Set GITHUB_FEEDBACK_TOKEN and FEEDBACK_REPO</h3>
+        </div>
+        <p class="where">Where: that Netlify site → Project configuration → Environment variables</p>
+        <p>Scope: Functions, Production and Deploy Previews. Mark the token secret. Repo value:</p>
+        <div class="copy-wrap">
+          <pre class="copy-block">dannyhope/video-speed-controller</pre>
+          <div class="copy-actions">
+            <button type="button" class="copy" aria-label="Copy" title="Copy"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1 2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step substep" data-step="deploy-test">
+        <div class="step-head">
+          <label class="done-toggle"><input type="checkbox" data-done aria-label="Done"></label>
+          <h3>Deploy, then send a test from the feedback form</h3>
+        </div>
+        <p class="where">Where: <a href="https://dannyhope.co.uk/video-speed-controller/feedback">https://dannyhope.co.uk/video-speed-controller/feedback</a> · then check <a href="https://github.com/dannyhope/video-speed-controller/issues?q=label%3Afeedback">issues labelled feedback</a></p>
+        <p>Done when a test issue appears and a GitHub notification email arrives.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var STORAGE_KEY = 'vsc-feedback-setup-done-v1';
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) {}
+      document.querySelectorAll('.step[data-step]').forEach(function (step) {
+        var id = step.getAttribute('data-step');
+        var box = step.querySelector('input[data-done]');
+        var head = step.querySelector('.step-head');
+        if (!box) return;
+        box.checked = !!saved[id];
+        step.classList.toggle('is-done', box.checked);
+        box.addEventListener('change', function () {
+          saved[id] = box.checked;
+          step.classList.toggle('is-done', box.checked);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+        });
+        if (head) {
+          head.addEventListener('click', function (e) {
+            if (e.target.closest('input')) return;
+            e.preventDefault();
+            box.checked = !box.checked;
+            box.dispatchEvent(new Event('change'));
+          });
+        }
+      });
+
+      document.querySelectorAll('.copy-wrap').forEach(function (wrap) {
+        var btn = wrap.querySelector('button.copy');
+        var pre = wrap.querySelector('pre.copy-block');
+        if (!btn || !pre) return;
+        btn.addEventListener('click', function () {
+          var text = (pre.textContent || '').replace(/\s+$/, '');
+          var done = function () {
+            btn.classList.add('copied');
+            setTimeout(function () { btn.classList.remove('copied'); }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
