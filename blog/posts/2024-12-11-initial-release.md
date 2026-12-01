@@ -37,4 +37,4 @@ This first release covers the basics. Coming soon: customisable shortcuts, on-sc
 
 ---
 
-*Have feedback? Open an issue on [GitHub](https://github.com/dannyhope/video-speed-controller).*
+*Have feedback? Open an issue on [GitHub](https://dannyhope.co.uk/video-speed-controller/source).*

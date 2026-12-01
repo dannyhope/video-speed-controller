@@ -54,8 +54,8 @@ The final push added:
 - Considering a Firefox port
 - Always: listening to feedback and fixing what breaks
 
-Thanks for using Video Speed Controller. If you've got ideas or issues, [open a GitHub issue](https://github.com/dannyhope/video-speed-controller) – we read them all.
+Thanks for using Video Speed Controller. If you've got ideas or issues, [open a GitHub issue](https://dannyhope.co.uk/video-speed-controller/source) – we read them all.
 
 ---
 
-*Have feedback? Open an issue on [GitHub](https://github.com/dannyhope/video-speed-controller).*
+*Have feedback? Open an issue on [GitHub](https://dannyhope.co.uk/video-speed-controller/source).*

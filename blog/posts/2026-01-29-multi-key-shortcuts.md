@@ -33,4 +33,4 @@ The first key listed is shown in keyboard hints on the on-screen controls.
 
 ---
 
-*Have feedback? Open an issue on [GitHub](https://github.com/dannyhope/video-speed-controller).*
+*Have feedback? Open an issue on [GitHub](https://dannyhope.co.uk/video-speed-controller/source).*

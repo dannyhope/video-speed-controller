@@ -19,4 +19,4 @@ Call to action or preview of upcoming features.
 
 ---
 
-*Have feedback? Open an issue on [GitHub](https://github.com/dannyhope/video-speed-controller).*
+*Have feedback? Open an issue on [GitHub](https://dannyhope.co.uk/video-speed-controller/source).*
