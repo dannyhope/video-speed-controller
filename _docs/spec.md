@@ -1,6 +1,8 @@
 # Video Speed Controller — Product Spec
 
-> Living document. Update whenever behaviour changes. Last updated: 2026-08-26.
+> Living document. Update whenever behaviour changes. Last updated: 2026-12-01.
+>
+> Includes BDD scenarios below; unit tests in `tests/unit/` are derived from them.
 >
 > **This file is the source of truth for how the extension should work.** If code, README, or store listing copy disagree with this spec, update them to match this document.
 
@@ -8,7 +10,9 @@
 
 ## Purpose
 
-Video Speed Controller is a Chrome extension that lets people change HTML5 video playback speed on any website using keyboard shortcuts and a Speed preferences link on the player.
+Video Speed Controller is a browser extension (Chrome, Firefox, Safari via App Store wrapper) that lets people change HTML5 video playback speed on any website using keyboard shortcuts and a Speed preferences link on the player.
+
+Supported browsers, builds, and store paths: [`browser-support.md`](./browser-support.md).
 
 ---
 
@@ -17,7 +21,8 @@ Video Speed Controller is a Chrome extension that lets people change HTML5 video
 | Surface | Role |
 |---------|------|
 | Any page with `<video>` (or YouTube embeds) | Content script: shortcuts, overlay, Speed preferences |
-| Extension popup / side panel (`popup.html`) | Settings: speeds, shortcuts, playback options |
+| Extension popup (`popup.html`) | Settings on Firefox and Safari |
+| Chrome side panel (`popup.html`) | Settings on Chrome (also available from toolbar popup) |
 
 ---
 
@@ -84,6 +89,34 @@ The Add speed field uses the input’s min/max constraints without additional he
 
 ---
 
+## Scenarios
+
+### Speed stepping
+- **Given** a video is playing with the default speed list  
+  **When** the user presses the speed-up shortcut  
+  **Then** playback moves to the next faster rate in the list (and cannot go past the top).
+- **Given** playback is not at 1×  
+  **When** the user presses reset  
+  **Then** playback returns to 1×; pressing reset again restores the previous non-1× rate when known.
+
+### Shortcuts
+- **Given** a shortcut field contains comma-separated keys  
+  **When** the user presses any listed key  
+  **Then** that action runs (while focus is not in an input).
+
+### YouTube structure
+- **Given** the user is on a YouTube watch page  
+  **When** the HTML5 player shell or right-hand controls are missing after a grace period  
+  **Then** the extension shows a visible alarm and stops changing that page rather than guessing.
+
+### Another install
+- **Given** two different installs of Video Speed Controller are enabled in the same browser (for example Chrome Web Store and Load unpacked)  
+  **When** they discover each other on a site  
+  **Then** a visible banner says another *install* is running and points the user at the browser’s extensions page (both may keep running).
+- **Given** only one install is enabled  
+  **When** that install is open in more than one tab on the same site  
+  **Then** no duplicate banner is shown.
+
 ## Non-goals
 
 - Replacing site-native players’ full UI.
@@ -91,6 +124,10 @@ The Add speed field uses the input’s min/max constraints without additional he
 - Running on pages without media the user is watching.
 
 ---
+
+## Accessibility
+
+No thought has been given to a formal accessibility level or WCAG target for this extension. Some controls have labels and live regions; that is incidental, not a commitment.
 
 ## Related docs
 

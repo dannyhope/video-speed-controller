@@ -1,0 +1,17 @@
+[
+  {
+    "id": "ui-discover-speed-keys",
+    "instruction": "You’re watching a video. Make it play faster. Don’t ask me how.",
+    "context": "Extension already loaded; open any page with a playing HTML5 video"
+  },
+  {
+    "id": "ui-find-speed-preferences",
+    "instruction": "Find where you would change which keys control speed.",
+    "context": "Same video page; do not tell them the link name"
+  },
+  {
+    "id": "ui-skip-silence-meaning",
+    "instruction": "What do you think this Skip silence option will do on a video with no captions?",
+    "context": "Settings popup or side panel open on the Skip silence row"
+  }
+]

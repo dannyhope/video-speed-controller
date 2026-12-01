@@ -1,0 +1,29 @@
+{
+  "standards": {
+    "lastChecked": "2026-12-01T12:12:18+00:00",
+    "declined": [],
+    "deferred": [
+      {
+        "id": "igor-rename",
+        "date": "2026-12-01",
+        "notes": "Descriptive name flagged by Igor; rename deferred until Danny picks candidates"
+      }
+    ]
+  },
+  "analytics": {
+    "checked": "2026-12-01",
+    "installed": false,
+    "package": null,
+    "notes": "Extension privacy model: no analytics/backend; intentional absence"
+  },
+  "outOfDropbox": {
+    "checked": "2026-12-01T12:52:00+00:00",
+    "underDropbox": [],
+    "homePaths": {
+      "/Users/dannyhope/Dropbox/Video speed controller (browser plugin)/Repos/video-speed-controller": "/Users/dannyhope/video-speed-controller"
+    },
+    "agentsMd": "/Users/dannyhope/Archives/out-of-dropbox/video-speed-controller-2026-12-01.zip (Repos/AGENTS.md inside archive)",
+    "archivedZip": "/Users/dannyhope/Archives/out-of-dropbox/video-speed-controller-2026-12-01.zip",
+    "notes": "Moved 2026-12-01; Dropbox project shell (Finder alias + AGENTS.md) archived and removed 2026-12-01 so the repo only lives under ~/video-speed-controller"
+  }
+}

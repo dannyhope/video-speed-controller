@@ -1,6 +1,6 @@
 # Video Speed Controller — Design
 
-> Living document. Update whenever visual design changes. Last updated: 2026-08-26.
+> Living document. Update whenever visual design changes. Last updated: 2026-12-01.
 >
 > Companion to [`spec.md`](./spec.md) (behaviour). This file is the source of truth for **how it should look**.
 
@@ -44,7 +44,9 @@ Label: `Normal speed` at 1×, otherwise `N×`.
 
 ## Settings popup / side panel
 
+- Extension brand tokens only (`--extension-background` `#F8F9FA` / dark `#1A272C`, surface, foreground, muted, accent `#C9003A`). No invented blues/greens; errors and primary actions use the accent.
 - Compact vertical form: speed pills, shortcut fields, checkboxes.
+- Injected overlay / help / duplicate / contract banners mount in a shadow root (`#vsc-ui-root`); YouTube’s native **Speed preferences** control stays in the light DOM player bar.
 - Speed pills: click to edit, × to remove (not on 1×).
 - Add speed uses the input’s min/max constraints without helper text. Shortcut and Skip Silence fields have labels only — no example or capability comments. No placeholder-only instructions.
 - Footer: muted “Feedback” (left) → https://dannyhope.co.uk/feedback, and “A Danny Hope product” (right) → dannyhope.co.uk. Cool Grey 60 (`#616E73`), hover to foreground (`#343F44`). 11px.
